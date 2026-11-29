@@ -1,0 +1,19 @@
+# One command:  docker compose up --build   ->  http://localhost:8000
+# No .env file is needed. AI keys are optional (see .env.example).
+services:
+  kadai-handover:
+    build: .
+    image: kadai-handover:latest
+    ports:
+      - "8000:8000"
+    environment:
+      TZ: ${TZ:-Asia/Kolkata}
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+    volumes:
+      - kadai-data:/data          # SQLite database survives restarts and rebuilds
+    restart: unless-stopped
+volumes:
+  kadai-data:
