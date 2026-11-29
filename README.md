@@ -66,9 +66,6 @@ Tests: `cd backend && pytest` (20 tests: extractor, full API flow, and a regress
 ## API overview (`/api`, docs at `/docs`)
 `GET /health` · `GET /status` · `GET /dashboard` · `POST /extract` · `POST /handovers` · `GET /handovers?q=` · `GET /handovers/{id}` · `POST /ask` · `GET /tasks?view=pending|today|overdue|completed` · `PATCH /tasks/{id}` · `GET|PATCH /commitments[/{id}]` · `GET|PATCH /deliveries[/{id}]` · `PUT /settings` · `POST /demo/reset`
 
-## Demo instructions
-Launch → the dashboard already shows Anbu Stores. Try **Record Handover → Use example → Organize → Save**, then **Ask**: *"What should I do now?"*, *"Is the milk delivery still pending?"*, *"What did the owner tell us?"*, *"What is the WiFi password?"* (→ not found). Mark a task done on **Tasks**. Full video script: [DEMO_VIDEO.md](DEMO_VIDEO.md).
-
 ## AI fallback explanation
 With no key, the app uses the built-in rules (not a static mock: it processes any new text). Rules cover English, Tanglish and some Tamil-script keywords and are simple by design — the worker can always edit the preview. To enable AI, copy `.env.example` to `.env` and set `AI_PROVIDER` (`openai` or `anthropic`) and `AI_API_KEY` (optionally `AI_MODEL`, `AI_BASE_URL`). Keys stay on the server. If the AI call fails, the app falls back to rules and says so (`demo-fallback`). New providers: add a small class in `backend/app/ai.py`. *The AI provider code is written to each vendor's documented HTTP API but has not been exercised against a live key in this repo's tests (a failure path is tested).*
 
