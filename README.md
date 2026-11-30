@@ -84,8 +84,8 @@ Installable PWA/offline queue, WhatsApp-friendly summaries, better Tamil/Tanglis
 ## Screenshots
 See [`docs/screenshots/`](docs/screenshots) — dashboard, handover preview, memory assistant, tasks, desktop view.
 
-## Project team
-- Team name: `[your team]`  · Member 1: `[name, role]` · Member 2: `[name, role]` · Contact: `[email]`
+## Project by
+Name: Deepa Sree R
 
 ## Deployment
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). License: MIT.
